@@ -63,7 +63,7 @@
 
   function loadArtwork() {
     resources ??= Promise.all([
-      import("./vendor/gift-ticket3d.js?v=8"),
+      import("./vendor/gift-ticket3d.js?v=9"),
       loadImage(poster.getAttribute("src")),
       loadImage(source.getAttribute("src")),
       document.fonts.load('400 42px "Playfair Display"').catch(() => []),
@@ -225,7 +225,7 @@
       const { Ticket, front, back } = artwork;
       viewer.addEventListener("gift-ticket-renderer", updatePresentation, { signal: lifecycle.signal });
       viewer.addEventListener("gift-ticket-view", ({ detail: { view } }) => {
-        if (view !== "edge") turn.textContent = view === "front" ? "Show back" : "Show front";
+        if (view !== "edge") turn.textContent = view === "front" ? "Показать оборот" : "Показать лицевую сторону";
       }, { signal: lifecycle.signal });
 
       ticket = new Ticket(viewer, {
