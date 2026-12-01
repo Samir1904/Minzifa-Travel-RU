@@ -8,11 +8,11 @@
   const recipientEmail = order.elements.namedItem("recipientEmail");
   const giftChoice = order.elements.namedItem("giftChoice");
   const denominations = {
-    bronze: "Bronze ($100)",
-    silver: "Silver ($250)",
-    gold: "Gold ($500)",
-    platinum: "Platinum ($1,500)",
-    custom: "Custom",
+    bronze: "Бронзовый ($100)",
+    silver: "Серебряный ($250)",
+    gold: "Золотой ($500)",
+    platinum: "Платиновый ($1,500)",
+    custom: "Свой номинал",
   };
 
   const previewParts = [...document.querySelectorAll("[data-gift-preview]")];
@@ -29,8 +29,8 @@
     recipientEmail.disabled = !direct;
     recipientEmail.required = direct;
     deliveryHint.textContent = direct
-      ? "We’ll send the certificate directly to the recipient’s email address."
-      : "We’ll send the certificate to your email address. You can then print it out and give it to the recipient in person.";
+      ? "Мы отправим сертификат напрямую на электронную почту получателя."
+      : "Мы отправим сертификат на вашу почту. Вы сможете распечатать его и вручить получателю лично.";
   }
 
   order.addEventListener("change", (event) => {
@@ -69,19 +69,19 @@
     const data = new FormData(order);
     const choice = data.get("giftChoice");
     const name = choice === "custom"
-      ? `Custom (${amount.value} USD)`
+      ? `Своя сумма (${amount.value} USD)`
       : denominations[choice];
     const direct = data.get("delivery") === "recipient";
-    const subject = "Gift certificate request — Minzifa Travel";
+    const subject = "Запрос подарочного сертификата — Minzifa Travel";
     const body = [
-      `Gift certificate: ${name}`,
-      `Recipient: ${data.get("recipient")}`,
-      `Sender: ${data.get("sender")}`,
-      `Delivery: ${direct ? "Send to the recipient" : "I’ll collect it myself"}`,
-      `Your email: ${data.get("email")}`,
-      ...(direct ? [`Recipient’s email: ${data.get("recipientEmail")}`] : []),
+      `Подарочный сертификат: ${name}`,
+      `Получатель: ${data.get("recipient")}`,
+      `Отправитель: ${data.get("sender")}`,
+      `Доставка: ${direct ? "Отправить получателю" : "Отправить мне"}`,
+      `Ваша почта: ${data.get("email")}`,
+      ...(direct ? [`Почта получателя: ${data.get("recipientEmail")}`] : []),
       "",
-      data.get("message") ? `Gift message: ${data.get("message")}` : "",
+      data.get("message") ? `Поздравление: ${data.get("message")}` : "",
     ].join("\n");
 
     location.href = `${order.getAttribute("action")}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
