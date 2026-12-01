@@ -1,0 +1,133 @@
+/* Shared tour-faq components, preserved from the existing implementation. */
+.tour-faq {
+  display: grid;
+  grid-template-columns: 732px 928px;
+  grid-template-areas: "heading questions" "help questions";
+  grid-template-rows: max-content 1fr;
+  column-gap: 180px;
+  align-items: start;
+  min-height: 439px;
+}
+.tour-faq > .h2 {
+  grid-area: heading;
+  margin: 0;
+}
+.tour-faq__questions { grid-area: questions; }
+.tour-faq__help {
+  grid-area: help;
+  margin-top: 103px;
+}
+.tour-faq__help > p {
+  font-size: 24px;
+  line-height: 24px;
+}
+.tour-faq__help .ticket {
+  margin-top: 24px;
+}
+.tour-faq__help .ticket {
+  display: flex;
+  width: max-content;
+}
+:is(.tour-faq, .faq-list) details {
+  border-top: 1px dashed #022b1b33;
+}
+:is(.tour-faq, .faq-list) details:last-child {
+  border-bottom: 1px dashed #022b1b33;
+}
+:is(.tour-faq, .faq-list) summary {
+  list-style: none;
+  min-height: 73px;
+  padding: 25px 32px 24px 0;
+  position: relative;
+  cursor: pointer;
+  font: 400 24px/100% var(--font-display);
+  letter-spacing: -0.02em;
+}
+:is(.tour-faq, .faq-list) summary::-webkit-details-marker {
+  display: none;
+}
+:is(.tour-faq, .faq-list) summary::before,
+:is(.tour-faq, .faq-list) summary::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+  right: 5px;
+  top: 36px;
+  width: 14px;
+  height: 1px;
+}
+:is(.tour-faq, .faq-list) summary::after {
+  transform: rotate(90deg);
+}
+:is(.tour-faq, .faq-list) details[open] summary::after {
+  display: none;
+}
+:is(.tour-faq, .faq-list) details > p {
+  padding: 0 180px 25px 0;
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: -0.02em;
+}
+@media screen and (max-width: 1920px) {
+.tour-faq {
+    display: grid;
+    grid-template-columns: 61rem 77.33333333rem;
+    column-gap: 15rem;
+    align-items: start;
+    min-height: 36.58333333rem;
+  }
+.tour-faq__help {
+    margin-top: 8.58333333rem;
+  }
+.tour-faq__help > p {
+    font-size: 2rem;
+    line-height: 2rem;
+  }
+.tour-faq__help .ticket {
+    margin-top: 2rem;
+  }
+.tour-faq__help .ticket {
+    display: flex;
+    width: max-content;
+  }
+:is(.tour-faq, .faq-list) details {
+    border-top: 0.08333333rem dashed #022b1b33;
+  }
+:is(.tour-faq, .faq-list) details:last-child {
+    border-bottom: 0.08333333rem dashed #022b1b33;
+  }
+:is(.tour-faq, .faq-list) summary {
+    list-style: none;
+    min-height: 6.08333333rem;
+    padding: 2.08333333rem 2.66666667rem 2rem 0;
+    position: relative;
+    cursor: pointer;
+    font: 400 2rem/100% var(--font-display);
+    letter-spacing: -0.02em;
+  }
+:is(.tour-faq, .faq-list) summary::-webkit-details-marker {
+    display: none;
+  }
+:is(.tour-faq, .faq-list) summary::before,
+  :is(.tour-faq, .faq-list) summary::after {
+    content: "";
+    position: absolute;
+    background: currentColor;
+    right: 0.41666667rem;
+    top: 3rem;
+    width: 1.16666667rem;
+    height: 0.08333333rem;
+  }
+:is(.tour-faq, .faq-list) summary::after {
+    transform: rotate(90deg);
+  }
+:is(.tour-faq, .faq-list) details[open] summary::after {
+    display: none;
+  }
+:is(.tour-faq, .faq-list) details > p {
+    padding: 0 15rem 2.08333333rem 0;
+    font-size: 1.33333333rem;
+    line-height: 1.83333333rem;
+    letter-spacing: -0.02em;
+  }
+}
