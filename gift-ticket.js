@@ -103,7 +103,7 @@
     const attempt = ++generation;
     mounting = true;
     try {
-      const { GiftTicket3D } = await import("./vendor/gift-ticket3d.js?v=9");
+      const { GiftTicket3D } = await import("./vendor/gift-ticket3d.js?v=8");
       if (attempt !== generation || reducedMotion.matches) return;
       measure();
       const initial = Math.min(1, Math.max(0, (window.scrollY - storyTop) / points[2].scroll));

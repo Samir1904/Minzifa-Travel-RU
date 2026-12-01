@@ -63,7 +63,7 @@
 
   function loadArtwork() {
     resources ??= Promise.all([
-      import("./vendor/gift-ticket3d.js?v=9"),
+      import("./vendor/gift-ticket3d.js?v=8"),
       loadImage(poster.getAttribute("src")),
       loadImage(source.getAttribute("src")),
       document.fonts.load('400 42px "Playfair Display"').catch(() => []),
